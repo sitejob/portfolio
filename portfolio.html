@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitor Pereira | Portfólio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    
+}
+
+header h1{
+    font-size:3rem;
+    font-weight:700;
+    background: linear-gradient(90deg,#00f5ff,green);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: fadeDown 1.5s ease forwards;
+}
+
+header p{
+    margin-top:20px;
+    font-size:1.2rem;
+    opacity:0;
+    animation: fadeUp 1.5s ease forwards 0.5s;
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    font-size:2rem;
+    margin-bottom:40px;
+    text-align:center;
+    position:relative;
+}
+
+.section-title::after{
+    content:"";
+    width:60px;
+    height:4px;
+    background:#00f5ff;
+    display:block;
+    margin:10px auto;
+    border-radius:5px;
+}
+
+/* Habilidades */
+
+.skills{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.skill-card{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:220px;
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.skill-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 10px 30px rgba(0,245,255,0.3);
+}
+
+.skill-card img{
+    width:70px;
+    margin-bottom:15px;
+}
+
+.skill-card h3{
+    margin-bottom:15px;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background: linear-gradient(90deg,#00f5ff,green);
+    transition:2s;
+}
+
+/* Projetos */
+
+.projects{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.project-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 10px 30px rgba(0,245,255,0.3);
+}
+
+.project-card a{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:20px;
+    background:#00f5ff;
+    color:#000;
+    font-weight:600;
+}
+
+
+
+/* Scroll animation */
+
+.show{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+    transition:1s ease;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2.2rem;
+    }
+}
+
+
+
+/* Container geral */
+.container{
+    position:relative;
+    width:350px;
+    height:350px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Cena 3D */
+.scene{
+    width:250px;
+    height:250px;
+    perspective:1000px;
+    margin: auto;
+}
+
+.cube{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    animation: rotate 12s infinite linear;
+    
+}
+
+@keyframes rotate{
+    from{ transform: rotateX(0deg) rotateY(0deg); }
+    to{ transform: rotateX(360deg) rotateY(360deg); }
+}
+
+.face{
+    position:absolute;
+    width:250px;
+    height:250px;
+    background: rgba(0,255,255,0.08);
+    border:2px solid #00f5ff;
+    box-shadow:0 0 30px #00f5ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    font-weight:bold;
+    color:#00f5ff;
+}
+
+.front  { transform: rotateY(0deg) translateZ(125px); }
+.back   { transform: rotateY(180deg) translateZ(125px); }
+.right  { transform: rotateY(90deg) translateZ(125px); }
+.left   { transform: rotateY(-90deg) translateZ(125px); }
+.top    { transform: rotateX(90deg) translateZ(125px); }
+.bottom { transform: rotateX(-90deg) translateZ(125px); }
+
+/* Órbita centralizada */
+.orbit{
+    margin: auto;
+    width:350px;
+    height:350px;
+    border:1px solid rgba(0,255,255,0.2);
+    border-radius:50%;
+    animation: spin 8s linear infinite;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+.particle{
+    width:8px;
+    height:8px;
+    background:#00f5ff;
+    border-radius:50%;
+    box-shadow:0 0 15px #00f5ff;
+}
+
+.tech-footer{
+    position:relative;
+    margin-top:120px;
+    padding:60px 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(15px);
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Linha neon animada */
+.footer-line{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,#00f5ff,black);
+    background-size:200% 100%;
+    animation: neonMove 4s linear infinite;
+}
+
+@keyframes neonMove{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+.footer-content h3{
+    font-size:1.5rem;
+    margin-bottom:10px;
+    color:#00f5ff;
+}
+
+.footer-content p{
+    opacity:0.7;
+    margin-bottom:25px;
+}
+
+.footer-social{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.footer-social a{
+    text-decoration:none;
+    padding:10px 20px;
+    border:1px solid #00f5ff;
+    border-radius:25px;
+    color:#00f5ff;
+    transition:0.3s;
+}
+
+.footer-social a:hover{
+    background:#00f5ff;
+    color:#000;
+    box-shadow:0 0 15px #00f5ff;
+}
+
+.copyright{
+    font-size:0.8rem;
+    opacity:0.5;
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Vitor Pereira</h1>
+    <p>Desenvolvedor Criativo | Criando experiências digitais modernas</p>
+</header>
+
+<div class="scene">
+    <div class="cube" id="cube">
+        <div class="face front">HTML</div>
+        <div class="face back">CSS</div>
+        <div class="face right">JS</div>
+        <div class="face left">DEV</div>
+        <div class="face top">WEB</div>
+        <div class="face bottom">CODE</div>
+    </div>
+</div>
+
+<div class="orbit">
+    <div class="particle"></div>
+</div>
+
+<script>
+const cube = document.getElementById("cube");
+
+document.addEventListener("mousemove", (e) => {
+    let x = (window.innerWidth / 2 - e.pageX) / 25;
+    let y = (window.innerHeight / 2 - e.pageY) / 25;
+    cube.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+});
+</script>
+
+<section>
+    <h2 class="section-title">Minhas Habilidades</h2>
+    <div class="skills">
+
+        <div class="skill-card">
+            <img src="logo-2582748_1280.webp">
+            <h3>HTML</h3>
+            <div class="progress">
+                <div class="progress-bar" data-width="95%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <img src="css3-logo-png-transparent.png">
+            <h3>CSS</h3>
+            <div class="progress">
+                <div class="progress-bar" data-width="90%"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <img src="javascript-logo-7539.png">
+            <h3>JavaScript</h3>
+            <div class="progress">
+                <div class="progress-bar" data-width="85%"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Meus Projetos</h2>
+    <div class="projects">
+        <div class="project-card">
+            <h3>Projeto 1</h3>
+            <p>Descrição breve do seu projeto.</p>
+            <a href="#">Ver Projeto</a>
+        </div>
+
+        <div class="project-card">
+            <h3>Projeto 2</h3>
+            <p>Descrição breve do seu projeto.</p>
+            <a href="#">Ver Projeto</a>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+<script>
+const elements = document.querySelectorAll('.skill-card, .project-card');
+const bars = document.querySelectorAll('.progress-bar');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < trigger){
+            el.classList.add('show');
+        }
+    });
+
+    bars.forEach(bar => {
+        const top = bar.getBoundingClientRect().top;
+        if(top < trigger){
+            bar.style.width = bar.getAttribute('data-width');
+        }
+    });
+});
+</script>
+
+<footer class="tech-footer">
+    
+    <div class="footer-line"></div>
+
+    <div class="footer-content">
+        <h3>Vitor Pereira</h3>
+        <p>Desenvolvedor Front-End | Criando experiências digitais modernas</p>
+
+        <div class="footer-social">
+            <a href="#">Instagram</a>
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+        <span class="copyright">
+            © 2026 Vitor Pereira. Todos os direitos reservados.
+        </span>
+    </div>
+
+</footer>
+
+
+</body>
+</html>
